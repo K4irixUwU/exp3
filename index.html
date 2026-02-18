@@ -6,86 +6,124 @@
 <title>Max – Club Expansion</title>
 
 <style>
-  body {
-    margin: 0;
-    background: #f7f7f7;
-    font-family: Georgia, serif;
-    color: #111;
-  }
+:root {
+  --bg-light: #f5f5f5;
+  --text-light: #111;
+  --bg-dark: #0f1117;
+  --text-dark: #f1f1f1;
+  --accent: #c9a227;
+}
 
+body {
+  margin: 0;
+  font-family: "Georgia", serif;
+  background: linear-gradient(135deg, #eaeaea, #f8f8f8);
+  color: var(--text-light);
+  transition: all 0.4s ease;
+}
+
+/* Dark Mode */
+body.dark {
+  background: radial-gradient(circle at top left, #1b1f2b, #0f1117);
+  color: var(--text-dark);
+}
+
+/* Toggle Button */
+.toggle {
+  position: fixed;
+  top: 20px;
+  right: 25px;
+  padding: 8px 16px;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  background: var(--accent);
+  color: #000;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.toggle:hover {
+  transform: scale(1.05);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 120px auto;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 70px;
+  backdrop-filter: blur(10px);
+}
+
+/* Heading */
+h1 {
+  font-size: 60px;
+  font-weight: 500;
+  line-height: 1.05;
+  margin-bottom: 35px;
+  letter-spacing: -1px;
+}
+
+/* Paragraph */
+p {
+  font-size: 20px;
+  line-height: 1.9;
+  margin-bottom: 25px;
+  max-width: 540px;
+  opacity: 0.9;
+}
+
+/* Blockquote */
+blockquote {
+  margin-top: 45px;
+  padding-left: 25px;
+  border-left: 3px solid var(--accent);
+  font-size: 22px;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+/* Image Section */
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.right img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+}
+
+.caption {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
   .container {
-    max-width: 1100px;
-    margin: 100px auto;
-    padding: 0 20px;
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 60px;
+    grid-template-columns: 1fr;
   }
 
   h1 {
-    font-size: 56px;
-    font-weight: 500;
-    line-height: 1.1;
-    margin-bottom: 30px;
+    font-size: 42px;
   }
-
-  p {
-    font-size: 20px;
-    line-height: 1.9;
-    max-width: 520px;
-    margin-bottom: 25px;
-  }
-
-  blockquote {
-    margin-top: 40px;
-    padding-left: 25px;
-    border-left: 2px solid #111;
-    font-size: 22px;
-    line-height: 1.7;
-    max-width: 480px;
-  }
-
-  .right {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .right img {
-    width: 100%;
-    border-radius: 6px;
-    object-fit: cover;
-  }
-
-  .caption {
-    font-size: 14px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: #666;
-  }
-
-  /* Responsive */
-  @media (max-width: 900px) {
-    .container {
-      grid-template-columns: 1fr;
-    }
-
-    h1 {
-      font-size: 42px;
-    }
-
-    p {
-      font-size: 18px;
-    }
-  }
+}
 </style>
 </head>
 
 <body>
 
+<button class="toggle" onclick="toggleDark()">Toggle Mode</button>
+
 <div class="container">
 
-  <!-- LEFT SIDE -->
   <div>
     <h1>
       We need<br>
@@ -99,47 +137,51 @@
     </p>
 
     <p>
-      I’m also open to joining an <strong>active club</strong>
+      I’m open to joining an <strong>active club</strong>
       with <strong>500+ members</strong>.
       The goal? Momentum. Visibility. Community.
     </p>
 
     <p>
       I’m aiming for <strong>15,000+ profile views</strong> again —
-      just like my previous account reached in 6 months.
+      just like my previous account did in 6 months.
       Some of you know… catastrophe happened.
       Even I don’t fully know how.
       But we rebuild.
     </p>
 
     <blockquote>
-      Growth isn’t luck.
+      Growth isn’t luck.  
       It’s activity, connection, and consistency.
     </blockquote>
 
     <p style="margin-top:40px;">
-      Incentives? Of course.
       I’ll give <strong>2 cheers per invite</strong>.
-      And if anyone wants to exchange game trophies —
-      especially <em>Queen of the Board</em> —
-      we can run a match for it.
+      Want to exchange trophies —
+      especially <em>Queen of the Board</em>?
+      Let’s run a match.
     </p>
 
     <p>
-      Let’s build something active.
+      Let’s build something active.  
       Let’s make noise again.
     </p>
   </div>
 
-  <!-- RIGHT SIDE -->
   <div class="right">
-    <img src="YOUR_IMAGE_LINK_HERE" alt="Club Image">
+    <img src="https://www.dropbox.com/scl/fi/hgto30todkn8dwi01ctpc/0C7A8478-8607-44EE-AF14-7C9AAD8218D3.gif?rlkey=hid38s33hayirz0r2mfz6r5cg&raw=1" alt="Club Visual">
     <div class="caption">
-      rebuilding · momentum · community
+      rebuilding · momentum · strategy · presence
     </div>
   </div>
 
 </div>
+
+<script>
+function toggleDark() {
+  document.body.classList.toggle("dark");
+}
+</script>
 
 </body>
 </html>
